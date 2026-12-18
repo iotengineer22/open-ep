@@ -1,0 +1,29 @@
+/*
+ * Open-EP PIXPAPER-213-C (2.13" 4-Color EPD, 250x122) wiring on nRF9151-DK
+ *
+ * Non-conflicting pinout (LED1-4 and Button1-4 all remain 100% usable):
+ *   3.3V -> VDD (3.3V, Board Configurator VDD_GPIO = 3.3V, NEVER 5V)
+ *   GND  -> GND
+ *   MOSI -> D11 (P0.11)
+ *   SCK  -> D13 (P0.13)
+ *   CS#  -> D10 (P0.10)
+ *   DC#  -> D2  (P0.02)  <- moved off D5 (LED4) for zero conflict
+ *   RST# -> D6  (P0.06)
+ *   BUSY -> D7  (P0.07)  <- idles HIGH, goes LOW while panel is busy
+ */
+
+/ {
+	zephyr,user {
+		epd-sck-gpios  = <&gpio0 13 GPIO_ACTIVE_HIGH>;
+		epd-mosi-gpios = <&gpio0 11 GPIO_ACTIVE_HIGH>;
+		epd-cs-gpios   = <&gpio0 10 GPIO_ACTIVE_HIGH>;
+		epd-dc-gpios   = <&gpio0 2  GPIO_ACTIVE_HIGH>;
+		epd-rst-gpios  = <&gpio0 6  GPIO_ACTIVE_HIGH>;
+		epd-busy-gpios = <&gpio0 7  GPIO_ACTIVE_HIGH>;
+	};
+};
+
+/* Disable hardware SPIM3 on P0.10/P0.11/P0.13 so bit-banged GPIO owns them cleanly */
+&spi3 {
+	status = "disabled";
+};

@@ -1,0 +1,25 @@
+# Zephyr / nRF Connect SDK build artifacts
+build/
+build_*/
+*.hex
+*.elf
+*.bin
+*.map
+*.lst
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Downloaded fonts (regenerated locally via scripts/generate_font.py)
+*.ttf
+*.ttc
+*.otf
+
+# Logs & OS / IDE files
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

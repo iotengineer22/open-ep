@@ -1,0 +1,7 @@
+mainmenu "nRF9151-DK Smart Transit Device"
+
+config HTTPS_HOSTNAME
+	string "ODPT API Hostname"
+	default "api-public.odpt.org"
+
+source "Kconfig.zephyr"
